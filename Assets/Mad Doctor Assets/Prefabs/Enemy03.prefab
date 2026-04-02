@@ -206,13 +206,13 @@ MonoBehaviour:
   moveSpeed: 2
   maxHealth: 60
   damageToPlayer: 15
-  attackRange: 0.8
+  attackRange: 3
   isRanged: 0
   projectilePrefab: {fileID: 0}
   firePoint: {fileID: 0}
   projectileSpeed: 10
   currentHealth: 0
-  attackCooldown: 1.25
+  attackCooldown: 0.5
 --- !u!1 &5127620845106489773
 GameObject:
   m_ObjectHideFlags: 0

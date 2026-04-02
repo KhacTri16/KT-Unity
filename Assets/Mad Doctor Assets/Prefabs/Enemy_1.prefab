@@ -236,11 +236,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   moveSpeed: 2
   maxHealth: 30
-  damageToPlayer: 8
-  attackRange: 0.8
+  damageToPlayer: 15
+  attackRange: 3
   isRanged: 0
   projectilePrefab: {fileID: 0}
   firePoint: {fileID: 0}
   projectileSpeed: 10
   currentHealth: 0
-  attackCooldown: 1.25
+  attackCooldown: 0.5
