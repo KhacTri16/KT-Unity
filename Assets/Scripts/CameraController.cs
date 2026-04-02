@@ -2,13 +2,14 @@
 
 public class CameraController : MonoBehaviour
 {
-    public Transform target; // The target (Player) that the camera will follow
-    public float smoothSpeed = 0.125f; // Smooth movement speed of the camera
-    public Vector3 offset; // Offset from the player
-    public float minX, maxX, minY, maxY; // Boundaries for the camera
+    public Transform target; // Đối tượng mà camera sẽ theo dõi (Player)
+    public float smoothSpeed = 0.125f; // Tốc độ di chuyển mượt mà của camera
+    public Vector3 offset; // Khoảng cách cố định giữa player và camera
+    public float minX, maxX, minY, maxY; // Giới hạn của camera
 
     void LateUpdate()
     {
+        // Kiểm tra nếu target (player) chưa được gán, tìm kiếm player trong scene
         if (target == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -16,14 +17,17 @@ public class CameraController : MonoBehaviour
             return;
         }
 
+        // Tính toán vị trí mong muốn của camera dựa trên vị trí của player và offset
         Vector3 desiredPosition = target.position + offset;
 
-        // Clamp the camera position to the map boundaries
+        // Giới hạn vị trí của camera để nó không ra ngoài biên giới
         float clampedX = Mathf.Clamp(desiredPosition.x, minX, maxX);
         float clampedY = Mathf.Clamp(desiredPosition.y, minY, maxY);
 
-        // Apply the clamped position with smooth movement
+        // Di chuyển camera một cách mượt mà từ vị trí hiện tại tới vị trí mong muốn đã giới hạn
         Vector3 smoothedPosition = Vector3.Lerp(transform.position, new Vector3(clampedX, clampedY, desiredPosition.z), smoothSpeed);
+
+        // Cập nhật vị trí của camera
         transform.position = smoothedPosition;
     }
 }
